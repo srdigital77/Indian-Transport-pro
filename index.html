@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10243a">
+<title>INDIAN TRANSPORT</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;color:#172b40;font-family:Arial,sans-serif}
+header{background:#10243a;color:white;padding:20px}
+header h2{margin:0}
+header p{margin:7px 0 0;color:#cbd5e1}
+nav{display:flex;overflow:auto;background:#193c5a}
+nav button{border:0;background:none;color:white;padding:14px;white-space:nowrap}
+nav button.active{background:#f59e0b;color:#10243a}
+main{padding:15px;max-width:850px;margin:auto}
+.card{background:white;border-radius:12px;padding:16px;margin-bottom:15px;box-shadow:0 2px 8px #0001}
+h3{margin-top:0;color:#193c5a}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 12px;border:1px solid #cbd5e1;border-radius:7px;font-size:16px}
+button.action{background:#176b49;color:white;border:0;border-radius:7px;padding:12px 16px;margin:4px;cursor:pointer}
+button.delete{background:#b91c1c;color:white;border:0;padding:7px;border-radius:5px}
+.item{border-bottom:1px solid #ddd;padding:12px 0}
+.small{color:#64748b;font-size:13px}
+.stat{font-size:25px;font-weight:bold;color:#176b49}
+.page{display:none}
+.page.show{display:block}
+footer{text-align:center;padding:20px;color:#64748b}
+</style>
+</head>
+<body>
+<header>
+<h2>🚚 INDIAN TRANSPORT</h2>
+<p id="subtitle">சரக்கு வாகன மேலாண்மை செயலி</p>
+</header>
+
+<nav>
+<button class="active" onclick="showPage('home',this)">Home</button>
+<button onclick="showPage('vehicles',this)">Vehicles</button>
+<button onclick="showPage('loads',this)">Loads</button>
+<button onclick="showPage('customers',this)">Customers</button>
+<button onclick="showPage('accounts',this)">Accounts</button>
+<button onclick="showPage('backup',this)">Backup</button>
+</nav>
+
+<main>
+<section id="home" class="page show">
+<div class="card">
+<h3 id="welcome">வரவேற்கிறோம்!</h3>
+<p>INDIAN TRANSPORT – உங்கள் சரக்கு வாகன மேலாண்மை.</p>
+<button class="action" onclick="language()">தமிழ் / English</button>
+</div>
+<div class="card">
+<h3>Dashboard</h3>
+<p>Vehicles</p><div class="stat" id="vcount">0</div>
+<p>Loads</p><div class="stat" id="lcount">0</div>
+<p>Customers</p><div class="stat" id="ccount">0</div>
+<p>Total Expenses</p><div class="stat" id="ecount">₹0</div>
+</div>
+</section>
+
+<section id="vehicles" class="page">
+<div class="card">
+<h3>🚚 Vehicle Registration / வாகனப் பதிவு</h3>
+<input id="vno" placeholder="Vehicle Number / வாகன எண்">
+<select id="vtype">
+<option>Mini Truck</option>
+<option>Tata Ace</option>
+<option>Pickup</option>
+<option>Mahindra Jeeto</option>
+<option>Bolero Pickup</option>
+<option>Three Wheeler Cargo</option>
+<option>Other</option>
+</select>
+<input id="vdriver" placeholder="Driver Name / ஓட்டுநர் பெயர்">
+<input id="vphone" placeholder="Phone Number / தொலைபேசி">
+<button class="action" onclick="add('vehicles',['vno','vtype','vdriver','vphone'])">Save Vehicle / சேமி</button>
+</div>
+<div class="card"><h3>Vehicle List</h3><div id="vehicleList"></div></div>
+</section>
+
+<section id="loads" class="page">
+<div class="card">
+<h3>📦 Load Details / சரக்கு விவரம்</h3>
+<input id="lcustomer" placeholder="Customer Name / வாடிக்கையாளர்">
+<input id="lfrom" placeholder="From / எங்கிருந்து">
+<input id="lto" placeholder="To / எங்கு">
+<input id="lvehicle" placeholder="Vehicle Number / வாகன எண்">
+<input id="lamount" type="number" placeholder="Freight Amount / வாடகை">
+<input id="ldate" type="date">
+<button class="action" onclick="add('loads',['lcustomer','lfrom','lto','lvehicle','lamount','ldate'])">Save Load / சேமி</button>
+</div>
+<div class="card"><h3>Load History</h3><div id="loadList"></div></div>
+</section>
+
+<section id="customers" class="page">
+<div class="card">
+<h3>👥 Customer Registration / வாடிக்கையாளர்</h3>
+<input id="cname" placeholder="Customer Name / பெயர்">
+<input id="cphone" placeholder="Phone Number / தொலைபேசி">
+<textarea id="caddress" placeholder="Address / முகவரி"></textarea>
+<button class="action" onclick="add('customers',['cname','cphone','caddress'])">Save Customer / சேமி</button>
+</div>
+<div class="card"><h3>Customer List</h3><div id="customerList"></div></div>
+</section>
+
+<section id="accounts" class="page">
+<div class="card">
+<h3>💰 Income & Expenses / வரவு செலவு</h3>
+<select id="etype">
+<option value="income">Income / வரவு</option>
+<option value="expense">Expense / செலவு</option>
+</select>
+<input id="edesc" placeholder="Description / விவரம்">
+<input id="eamount" type="number" placeholder="Amount / தொகை">
+<input id="edate" type="date">
+<button class="action" onclick="add('accounts',['etype','edesc','eamount','edate'])">Save Entry / சேமி</button>
+</div>
+<div class="card">
+<h3>Account History</h3>
+<div id="accountList"></div>
+</div>
+</section>
+
+<section id="backup" class="page">
+<div class="card">
+<h3>💾 Data Backup / தரவு பாதுகாப்பு</h3>
+<p>உங்கள் மொபைலில் உள்ள தரவுகளை Backup எடுக்கவும்.</p>
+<button class="action" onclick="backup()">Download Backup</button>
+<h3>Restore Data / தரவை மீட்டெடுக்க</h3>
+<input type="file" id="restoreFile" accept=".json">
+<button class="action" onclick="restore()">Restore Backup</button>
+</div>
+<div class="card">
+<h3>Offline Storage</h3>
+<p>உங்கள் பதிவுகள் இந்த மொபைல் உலாவியில் சேமிக்கப்படும்.</p>
+</div>
+</section>
+</main>
+
+<footer>INDIAN TRANSPORT App © 2026</footer>
+
+<script>
+const keys=['vehicles','loads','customers','accounts'];
+let db={};
+keys.forEach(k=>{
+try{db[k]=JSON.parse(localStorage.getItem('transport_'+k))||[]}
+catch(e){db[k]=[]}
+});
+
+function save(){
+keys.forEach(k=>localStorage.setItem('transport_'+k,JSON.stringify(db[k])));
+render();
+}
+function add(type,ids){
+let obj={};
+ids.forEach(id=>{
+obj[id]=document.getElementById(id).value.trim();
+});
+if(ids.some(id=>!obj[id])){
+alert('Please fill all fields / அனைத்து விவரங்களையும் நிரப்பவும்');
+return;
+}
+obj.id=Date.now();
+db[type].push(obj);
+save();
+ids.forEach(id=>document.getElementById(id).value='');
+alert('Saved Successfully / வெற்றிகரமாக சேமிக்கப்பட்டது');
+}
+function remove(type,id){
+if(confirm('Delete this record? / நீக்க வேண்டுமா?')){
+db[type]=db[type].filter(x=>x.id!==id);
+save();
+}
+}
+function showPage(id,btn){
+document.querySelectorAll('.page').forEach(x=>x.classList.remove('show'));
+document.getElementById(id).classList.add('show');
+document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+btn.classList.add('active');
+}
+function list(type,target,fields){
+let el=document.getElementById(target);
+el.innerHTML='';
+if(!db[type].length){el.textContent='No records yet / பதிவுகள் இல்லை';return;}
+[...db[type]].reverse().forEach(x=>{
+let div=document.createElement('div');
+div.className='item';
+fields.forEach(f=>{
+let p=document.createElement('p');
+p.textContent=x[f]||'';
+div.appendChild(p);
+});
+let b=document.createElement('button');
+b.className='delete';
+b.textContent='Delete / நீக்கு';
+b.onclick=()=>remove(type,x.id);
+div.appendChild(b);
+el.appendChild(div);
+});
+}
+function render(){
+list('vehicles','vehicleList',['vno','vtype','vdriver','vphone']);
+list('loads','loadList',['lcustomer','lfrom','lto','lvehicle','lamount','ldate']);
+list('customers','customerList',['cname','cphone','caddress']);
+list('accounts','accountList',['etype','edesc','eamount','edate']);
+document.getElementById('vcount').textContent=db.vehicles.length;
+document.getElementById('lcount').textContent=db.loads.length;
+document.getElementById('ccount').textContent=db.customers.length;
+let total=db.accounts.filter(x=>x.etype==='expense').reduce((s,x)=>s+Number(x.eamount),0);
+document.getElementById('ecount').textContent='₹'+total.toLocaleString('en-IN');
+}
+function backup(){
+let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
+let a=document.createElement('a');
+a.href=URL.createObjectURL(blob);
+a.download='Indian-Transport-Backup.json';
+a.click();
+URL.revokeObjectURL(a.href);
+}
+function restore(){
+let file=document.getElementById('restoreFile').files[0];
+if(!file){alert('Select backup file');return;}
+let reader=new FileReader();
+reader.onload=()=>{
+try{
+let data=JSON.parse(reader.result);
+keys.forEach(k=>{if(!Array.isArray(data[k]))throw Error('Invalid backup');});
+if(!confirm('Replace existing data with backup?'))return;
+db=data;save();alert('Restored successfully');
+}catch(e){alert('Invalid backup file');}
+};
+reader.readAsText(file);
+}
+function language(){
+let english=document.documentElement.lang==='ta';
+document.documentElement.lang=english?'en':'ta';
+document.getElementById('welcome').textContent=english?'Welcome!':'வரவேற்கிறோம்!';
+document.getElementById('subtitle').textContent=english?'Transport Management App':'சரக்கு வாகன மேலாண்மை செயலி';
+}
+render();
+</script>
+</body>
+</html>

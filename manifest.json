@@ -1,13 +1,15 @@
+
 {
-  "background_color": "#ffffff",
-  "dir": "ltr",
+  "id": "/Indian-Transport-pro/",
+  "name": "INDIAN TRANSPORT",
+  "short_name": "INDIAN TRANSPORT",
+  "description": "Indian Transport Management Application",
+  "start_url": "/Indian-Transport-pro/",
+  "scope": "/Indian-Transport-pro/",
   "display": "standalone",
-  "name": "Indian Transport",
   "orientation": "any",
-  "scope": "/",
-  "short_name": "Indian Transport",
-  "start_url": "/",
+  "background_color": "#ffffff",
   "theme_color": "#1565c0",
-  "description": "Indian Transport management application",
-  "id": "Indian Transport pro "
+  "dir": "ltr",
+  "lang": "ta"
 }

@@ -1,0 +1,13 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Indian Transport",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "Indian Transport",
+  "start_url": "/",
+  "theme_color": "#1565c0",
+  "description": "Indian Transport management application",
+  "id": "Indian Transport pro "
+}

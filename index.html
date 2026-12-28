@@ -241,6 +241,13 @@ document.getElementById('welcome').textContent=english?'Welcome!':'வரவே�
 document.getElementById('subtitle').textContent=english?'Transport Management App':'சரக்கு வாகன மேலாண்மை செயலி';
 }
 render();
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(() => console.log('Offline service worker registered'))
+      .catch(error => console.log('Service worker error:', error));
+  });
+}
 </script>
 </body>
 </html>
